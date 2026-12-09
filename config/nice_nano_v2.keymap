@@ -74,42 +74,6 @@
             quick-tap-ms = <175>;
             flavor = "balanced";
         };
-
-        sym_slash: sym_slash {
-            compatible = "zmk,behavior-mod-morph";
-            label = "SYM_SLASH";
-            #binding-cells = <0>;
-            bindings = <&kp SLASH>, <&kp BACKSLASH>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        sym_tlde_tick: sym_tlde_tick {
-            compatible = "zmk,behavior-mod-morph";
-            label = "SYM_TLDE_TICK";
-            bindings = <&kp GRAVE>, <&kp TILDE>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        sym_perc_amp: sym_perc_amp {
-            compatible = "zmk,behavior-mod-morph";
-            label = "SYM_PERC_AMP";
-            bindings = <&kp AMPERSAND>, <&kp PERCENT>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        sym_arrow: sym_arrow {
-            compatible = "zmk,behavior-mod-morph";
-            label = "SYM_ARROW";
-            #binding-cells = <0>;
-            bindings = <&dash_arrow>, <&equal_arrow>;
-
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
     };
 
     combos {
@@ -190,10 +154,10 @@
 
         Symbols {
             bindings = <
-  &kp LEFT_BRACKET      &sym_slash  &sym_perc_amp  &kp RIGHT_BRACKET      &kp EQUAL    &kp TILDE             &kp LEFT_BRACE   &kp RIGHT_BRACE  &kp PLUS           &kp BACKSLASH
-  &kp LEFT_PARENTHESIS  &kp PIPE    &sym_arrow     &kp RIGHT_PARENTHESIS  &kp MINUS    &kp RS(RA(RC(RGUI)))  &kp RGUI         &kp LALT         &kp RCTRL          &kp RSHIFT
-  &sym_tlde_tick        &kp HASH    &kp AT_SIGN    &kp EXCLAMATION        &kp QUESTION &equal_arrow          &kp UNDERSCORE   &kp COLON        &kp DOUBLE_QUOTES  &kp PERCENT
-                                    &kp CARET      &kp ASTERISK           &kp DOLLAR   &trans                &trans           &trans
+  &kp TILDE        &kp LEFT_BRACKET  &kp LEFT_BRACE  &kp LEFT_PARENTHESIS  &kp LESS_THAN    &kp GREATER_THAN  &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp BACKSLASH
+  &kp HASH         &kp EXCLAMATION   &kp ASTERISK    &kp EQUAL             &kp MINUS        &kp SLASH         &kp UNDERSCORE         &kp COLON        &kp DOUBLE_QUOTES  &kp PLUS
+  &kp CARET        &kp AT_SIGN       &kp AMPERSAND   &kp PIPE              &kp QUESTION     &equal_arrow      &dash_arrow            &kp DOLLAR       &kp GRAVE          &kp PERCENT
+                                     &kp DELETE      &kp TAB               &kp SPACE        &trans            &kp ENTER              &kp ESCAPE
             >;
 
             label = "Symbl";

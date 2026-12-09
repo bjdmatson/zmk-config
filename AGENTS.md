@@ -39,7 +39,7 @@ Left Hand                         Right Hand
 | `1` | `Numbers` | Left Middle (`TAB`) | Right-hand numpad (`789/456/123`), `0`/`.`/`ENTER` on right thumbs, `=`/`,`, `+ - * /` |
 | `2` | `Navigation` | Left Inner (`SPACE`) | Right-hand Vim arrows (`H T N S`), `Home/PgDn/PgUp/End`, macOS `Cmd+Z/X/C/V/Shift+Z`, `CAPS` |
 | `3` | `Mouse` | Left Outer (`DELETE`) | Right-hand `&mmv` movement, `&msc` scrolling, `MB1/MB2/MB3` on right thumbs, `Cmd+Z/X/C/V` |
-| `4` | `Symbols` | Right Inner (`BACKSPACE`) | Left-hand Miryoku symbols + right-hand `{ } _ + : " \ ~ % =>` (no `Shift` gymnastics) |
+| `4` | `Symbols` | Right Inner (`BACKSPACE`) | Full 2-handed coding symbol layout (mirrored brackets top, operators home, `->`/`=>`/`$`/`` ` ``/`%` bottom, `DEL`/`TAB`/`SPACE` left thumbs) |
 | `5` | `Media` | Right Middle (`ENTER`) | Bluetooth profiles (`BT_SEL 0..4`, `BT_CLR`, `OUT_TOG`), media/brightness/lock, `gresc` |
 | `6` | `Func` | Right Outer (`ESCAPE`) | Left-hand `F1–F12` numpad, right-hand home-row modifiers |
 
@@ -53,9 +53,9 @@ Left Hand                         Right Hand
 3. **Thumb Layer-Taps (`thumb_lt`):**
    - Custom `hold-tap` (`bindings = <&mo>, <&kp>`) with `flavor = "balanced"` and `quick-tap-ms = <175>` (so double-tap-hold repeats `Space`, `Backspace`, and `Delete`).
    - Do **not** add `hold-trigger-key-positions` or `require-prior-idle-ms` to `thumb_lt`; thumb layers must trigger immediately regardless of typing cadence or which hand presses next.
-4. **Zero-Lag Symbols & Mod-Morphs:**
-   - Avoid `tap-dance` for common coding sequences like `->` (it introduces `tapping-term-ms` lag); use `mod-morph` (`sym_arrow`) or dedicated keys instead.
-   - Any `mod-morph` should match `<(MOD_LSFT|MOD_RSFT)>` rather than only `MOD_RSFT`.
+4. **Zero-Lag Symbols:**
+   - Avoid `tap-dance` for common coding sequences like `->` (it introduces `tapping-term-ms` lag); use dedicated keys/macros (`&dash_arrow`, `&equal_arrow`) or `mod-morph` (`<(MOD_LSFT|MOD_RSFT)>`) instead.
+   - `Symbols` (`layer 4`) intentionally drops upper-layer home-row modifiers so all 30 main keys provide unshifted, single-tap access to coding symbols and idioms.
    - Keep `LALT` consistent across `Base` and upper layers (avoid mixing `LALT` and `RALT`).
 
 ## Agent Checklist Before Committing Keymap Changes
