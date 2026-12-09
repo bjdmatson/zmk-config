@@ -12,11 +12,11 @@ Guide for AI agents maintaining this keyboard firmware repository.
 ## Build, Flash, and ZMK Studio Workflow
 - **ZMK Version:** `v0.3` (`config/west.yml`).
 - **Compilation:** Handled by GitHub Actions (`.github/workflows/build.yml` + `build.yaml`), which outputs `.uf2` firmware artifacts for `corne_left` (with `studio-rpc-usb-uart` snippet), `corne_right`, and `settings_reset`. There is no local `west` toolchain required to edit configs, though any syntax errors will fail the Actions build.
-- **ZMK Studio:** Enabled in `config/nice_nano_v2.conf` (`CONFIG_ZMK_STUDIO=y`, `CONFIG_ZMK_STUDIO_LOCKING=n`).
+- **ZMK Studio:** Enabled in `config/corne.conf` (`CONFIG_ZMK_STUDIO=y`, `CONFIG_ZMK_STUDIO_LOCKING=n`).
   - Connect the **left half** over USB to inspect layers and test live key swaps in ZMK Studio without flashing.
   - **Limitations:** ZMK Studio cannot inspect or modify `behaviors` (`hold-tap` timings/flavors, `mod-morph`, `macros`, `combos`). Live Studio edits are stored in flash settings and will be overwritten by reflashing (or conversely, existing flash settings can mask newly flashed keymap edits until **Restore Stock Settings** is run in Studio).
-  - Keep `display-name` defined on every layer in `config/nice_nano_v2.keymap` so ZMK Studio renders clean layer names.
-- **Deprecated Tooling:** `nickcoutsos/keymap-editor` is deprecated; edit `config/nice_nano_v2.keymap` and `config/nice_nano_v2.conf` directly.
+  - Keep `display-name` defined on every layer in `config/corne.keymap` so ZMK Studio renders clean layer names.
+- **Deprecated Tooling:** `nickcoutsos/keymap-editor` is deprecated; edit `config/corne.keymap` and `config/corne.conf` directly.
 
 ## Key Position Index Map (36 Keys)
 Use these exact indices for `hold-trigger-key-positions` and `combos`:
@@ -32,7 +32,7 @@ Left Hand                         Right Hand
 - Left half keys: `0..4, 10..14, 20..24, 30..32`
 - Right half keys: `5..9, 15..19, 25..29, 33..35`
 
-## Layer Architecture (`config/nice_nano_v2.keymap`)
+## Layer Architecture (`config/corne.keymap`)
 | # | Name | Trigger (from `Base`) | Purpose |
 |---|------|-----------------------|---------|
 | `0` | `Base` | Default | Dvorak alphas, home-row mods (`A O E U I` / `D H T N S` + `Y`/`F` Meh), 6 thumb layer-taps |

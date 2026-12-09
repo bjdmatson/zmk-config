@@ -16,7 +16,7 @@ Instructions for an AI agent to implement a feature-parity **RMK (Rust Mechanica
    - `corne_left-nice_nano_v2-zmk.uf2`
    - `corne_right-nice_nano_v2-zmk.uf2`
    - `settings_reset-nice_nano_v2-zmk.uf2`
-3. **Read [AGENTS.md](./AGENTS.md) and [config/nice_nano_v2.keymap](./config/nice_nano_v2.keymap)** on `custom-miryoku` as the authoritative layout specification.
+3. **Read [AGENTS.md](./AGENTS.md) and [config/corne.keymap](./config/corne.keymap)** on `custom-miryoku` as the authoritative layout specification.
 
 ---
 
