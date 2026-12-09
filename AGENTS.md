@@ -11,7 +11,7 @@ Guide for AI agents maintaining this keyboard firmware repository.
 
 ## Build, Flash, and ZMK Studio Workflow
 - **ZMK Version:** `v0.3` (`config/west.yml`).
-- **Compilation:** Handled by GitHub Actions (`.github/workflows/build.yml` + `build.yaml`), which outputs `.uf2` firmware artifacts for `corne_left` (with `studio-rpc-usb-uart` snippet) and `corne_right`. There is no local `west` toolchain required to edit configs, though any syntax errors will fail the Actions build.
+- **Compilation:** Handled by GitHub Actions (`.github/workflows/build.yml` + `build.yaml`), which outputs `.uf2` firmware artifacts for `corne_left` (with `studio-rpc-usb-uart` snippet), `corne_right`, and `settings_reset`. There is no local `west` toolchain required to edit configs, though any syntax errors will fail the Actions build.
 - **ZMK Studio:** Enabled in `config/nice_nano_v2.conf` (`CONFIG_ZMK_STUDIO=y`, `CONFIG_ZMK_STUDIO_LOCKING=n`).
   - Connect the **left half** over USB to inspect layers and test live key swaps in ZMK Studio without flashing.
   - **Limitations:** ZMK Studio cannot inspect or modify `behaviors` (`hold-tap` timings/flavors, `mod-morph`, `macros`, `combos`). Live Studio edits are stored in flash settings and will be overwritten by reflashing (or conversely, existing flash settings can mask newly flashed keymap edits until **Restore Stock Settings** is run in Studio).
